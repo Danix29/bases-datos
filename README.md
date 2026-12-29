@@ -8,6 +8,7 @@
 ![SQL](https://img.shields.io/badge/SQL-1D9E75?style=for-the-badge)
 ![UAH](https://img.shields.io/badge/UAH-GII-085041?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Completed-5DCAA5?style=for-the-badge)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 </div>
 
@@ -58,6 +59,24 @@ Relational database design and implementation. From Entity-Relationship modellin
 | clasificaciones | 10,494 |
 | vueltas | 589,081 |
 | pit stops | 11,371 |
+
+---
+
+
+## Security & audit architecture (F1 DB)
+
+```mermaid
+flowchart LR
+    subgraph RBAC["4 RBAC Roles"]
+        R1["Admin"]
+        R2["Team Principal"]
+        R3["Race Engineer"]
+        R4["Read-Only Analyst"]
+    end
+    RBAC --> DB[("Oracle F1 Database<br/>589K lap records")]
+    DB --> TR["PL/SQL Triggers<br/>INSERT / UPDATE / DELETE"]
+    TR --> AUD[("Audit Log Table")]
+```
 
 ---
 
